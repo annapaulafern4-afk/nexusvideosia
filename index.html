@@ -1,181 +1,169 @@
-<!doctype html>
+from pathlib import Path
+
+html = r'''<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101322">
 <title>NEXUS VIDEO AI</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#0d1020;--panel:#171b2e;--panel2:#202640;--text:#f4f5fb;--muted:#aab1c8;--line:#303751;--accent:#9b87ff;--accent2:#62dbc1;--danger:#ff7777}
+:root{--bg:#0d1020;--panel:#171b2e;--panel2:#202640;--text:#f4f5fb;--muted:#aab1c8;--line:#303751;--accent:#9b87ff;--mint:#62dbc1;--danger:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#27204a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
-header{max-width:1150px;margin:auto;padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#5bcbca);display:grid;place-items:center;font-weight:900;color:#111326;font-size:18px}
-h1{font-size:20px;margin:0;letter-spacing:.04em}header p{margin:1px 0 0;color:var(--muted);font-size:12px}
-.pill{border:1px solid #3b4562;color:#cfc8ff;border-radius:99px;padding:6px 10px;font-size:11px}
-main{max-width:1150px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px}
-.card{background:linear-gradient(180deg,rgba(28,33,55,.98),rgba(21,25,42,.98));border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 36px #0002}
-h2{font-size:17px;margin:0 0 4px} .sub{color:var(--muted);font-size:12px;margin:0 0 17px}
+header{max-width:1200px;margin:auto;padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#5bcbca);display:grid;place-items:center;font-weight:900;color:#111326;font-size:19px}
+h1{font-size:20px;margin:0;letter-spacing:.04em}header p{margin:1px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #3b4562;color:#cfc8ff;border-radius:99px;padding:6px 10px;font-size:11px}
+main{max-width:1200px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px}
+.card{background:linear-gradient(180deg,rgba(28,33,55,.98),rgba(21,25,42,.98));border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 36px #0002;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}
 label{display:block;font-size:12px;color:#d5d9e9;margin:13px 0 6px;font-weight:650}
 input,textarea,select{width:100%;border:1px solid #3a4360;background:#101528;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:76px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 button,.filebtn{border:0;border-radius:10px;padding:11px 14px;font-weight:750;font:inherit;cursor:pointer}
-.primary{background:linear-gradient(120deg,var(--accent),#7bcce5);color:#111326}.secondary{background:#2a314d;color:#f5f5ff;border:1px solid #414b6b}.mint{background:var(--accent2);color:#0b2020}.small{font-size:12px;padding:8px 10px}
-.note{font-size:11px;color:var(--muted);margin-top:9px}
-.preview{background:#090c17;border:1px solid #343b55;border-radius:16px;overflow:hidden}
-.previewhead{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
-.stage{width:min(100%,330px);aspect-ratio:9/16;margin:0 auto 16px;background:linear-gradient(150deg,#443b74,#14192c 65%,#111626);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:22px;text-align:center;overflow:hidden}
-.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#a18cff44,transparent 42%)}
-.stage>*{position:relative;z-index:1}.stage img{max-width:100%;max-height:46%;object-fit:contain;margin:auto;filter:drop-shadow(0 12px 16px #0008)}
-.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d5caff}.stage h3{font-size:25px;line-height:1.12;margin:10px 0}.stage .benefit{font-size:14px;color:#e3e6f7}.cta{background:#b5f3df;color:#102522;border-radius:99px;padding:10px 14px;font-weight:900;font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}.primary{background:linear-gradient(120deg,var(--accent),#7bcce5);color:#111326}.secondary{background:#2a314d;color:#f5f5ff;border:1px solid #414b6b}.mint{background:var(--mint);color:#0b2020}.danger{background:#482b3b;color:#ffdce5;border:1px solid #75465a}
+.note{font-size:11px;color:var(--muted);margin-top:8px}.status{font-size:12px;color:var(--mint);min-height:18px;margin-top:8px}
+.preview{background:#090c17;border:1px solid #343b55;border-radius:16px;overflow:hidden}.previewhead{padding:12px 14px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.stage{width:min(100%,330px);aspect-ratio:9/16;margin:0 auto 16px;background:linear-gradient(150deg,#443b74,#14192c 65%,#111626);display:flex;flex-direction:column;justify-content:space-between;padding:22px;text-align:center;overflow:hidden;position:relative}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#a18cff44,transparent 42%)}.stage>*{position:relative;z-index:1}
+.stage img{max-width:100%;max-height:44%;object-fit:contain;margin:auto;filter:drop-shadow(0 12px 16px #0008)}
+.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d5caff}.stage h3{font-size:25px;line-height:1.12;margin:10px 0}.benefit{font-size:14px;color:#e3e6f7}.cta{background:#b5f3df;color:#102522;border-radius:99px;padding:10px 14px;font-weight:900;font-size:13px}
 .script{white-space:pre-wrap;background:#101528;border:1px solid #343d59;border-radius:12px;padding:13px;color:#e8eafa;font-size:13px;min-height:125px}
-.scene-list{display:grid;gap:8px;margin-top:10px}.scene{padding:10px;border:1px solid #353d58;background:#111629;border-radius:10px;font-size:12px}
-.status{font-size:12px;color:var(--accent2);min-height:18px;margin-top:8px}
-footer{max-width:1150px;margin:auto;padding:0 20px 30px;color:#858da8;font-size:11px}
-.hidden{display:none!important}
-@media(max-width:800px){main{grid-template-columns:1fr;padding:10px 13px 30px}header{padding:17px 14px 10px}.row{grid-template-columns:1fr 1fr}.card{padding:15px}}
-@media(max-width:420px){.row{grid-template-columns:1fr}.pill{display:none}}
+.scene-list,.library{display:grid;gap:8px;margin-top:10px}.scene,.project{padding:10px;border:1px solid #353d58;background:#111629;border-radius:10px;font-size:12px}.project{display:flex;justify-content:space-between;gap:10px;align-items:center}.project strong{display:block}.project small{color:var(--muted)}
+audio{width:100%;margin-top:10px}.hidden{display:none!important}
+footer{max-width:1200px;margin:auto;padding:0 20px 30px;color:#858da8;font-size:11px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px 13px 30px}header{padding:17px 14px 10px}.card{padding:15px}}
+@media(max-width:480px){.row{grid-template-columns:1fr}.pill{display:none}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="logo">N</div><div><h1>NEXUS VIDEO AI</h1><p>Estúdio de vídeos para afiliados</p></div></div>
- <span class="pill">MVP • GRATUITO</span>
-</header>
+<header><div class="brand"><div class="logo">N</div><div><h1>NEXUS VIDEO AI</h1><p>Estúdio de vídeos para afiliados</p></div></div><span class="pill">ESTÚDIO • VERSÃO 2</span></header>
 <main>
- <section class="card">
-  <h2>1. Dados do produto</h2><p class="sub">Cole o link e complete os dados. Se a loja bloquear a leitura automática, use o preenchimento manual.</p>
-  <label for="url">Link público do produto</label><input id="url" type="url" placeholder="https://loja.com/produto..." />
-  <div class="row">
-   <div><label for="name">Nome do produto</label><input id="name" placeholder="Ex.: Jogo de lençol casal" /></div>
-   <div><label for="price">Preço (opcional)</label><input id="price" placeholder="Ex.: R$ 89,90" /></div>
-  </div>
-  <label for="features">Características e benefícios</label><textarea id="features" placeholder="Descreva material, tamanho, diferenciais e para quem é indicado..."></textarea>
-  <div class="row">
-   <div><label for="style">Estilo do vídeo</label><select id="style"><option value="comercial">Propaganda profissional</option><option value="demonstracao">Produto em uso / demonstração</option><option value="apresentadora">Apresentadora virtual (roteiro para avatar)</option><option value="urgencia">Oferta e chamada direta</option><option value="review">Review / opinião demonstrativa</option></select></div>
-   <div><label for="duration">Duração</label><select id="duration"><option value="15">15 segundos</option><option value="30" selected>30 segundos</option><option value="45">45 segundos</option></select></div>
-  </div>
-  <label for="photo">Fotos do produto (opcional)</label><input id="photo" type="file" accept="image/*" multiple />
-  <p class="note">Use fotos próprias ou imagens que você tenha autorização para utilizar. O link é guardado no projeto, mas esta versão não extrai automaticamente conteúdo de todas as lojas.</p>
-  <div class="btns"><button class="primary" id="generate">Gerar roteiro e cenas</button><button class="secondary" id="clear">Limpar</button></div>
-  <div class="status" id="status" aria-live="polite"></div>
- </section>
- <section class="card">
-  <h2>2. Seu vídeo</h2><p class="sub">Prévia vertical e ferramentas para montar a primeira versão.</p>
-  <div class="preview">
-   <div class="previewhead"><span>PRÉVIA • 9:16</span><span id="frameCount">Cena 1</span></div>
-   <div class="stage" id="stage">
-    <div class="kicker">DESCUBRA</div>
-    <div><img id="productImage" class="hidden" alt="Foto do produto"><h3 id="previewTitle">Seu produto em destaque</h3><div class="benefit" id="previewBenefit">Adicione os dados e gere seu roteiro.</div></div>
-    <div class="cta" id="previewCta">VEJA A OFERTA</div>
-   </div>
-  </div>
-  <div class="btns">
-   <button class="secondary" id="voice">▶ Ouvir narração</button>
-   <button class="mint" id="render">Criar vídeo WebM</button>
-   <a id="download" class="hidden" download="nexus-video.webm"><button class="primary">Baixar vídeo</button></a>
-  </div>
-  <p class="note">A exportação desta versão usa recursos do navegador e gera arquivo WebM. MP4 e avatar realista ficam para uma próxima etapa.</p>
-  <label>Roteiro de narração</label><div class="script" id="script">Seu roteiro aparecerá aqui após clicar em “Gerar roteiro e cenas”.</div>
-  <label>Cenas sugeridas</label><div class="scene-list" id="scenes"><div class="scene">1. Gancho para chamar atenção</div><div class="scene">2. Apresentação do produto</div><div class="scene">3. Benefício e chamada para ação</div></div>
- </section>
+<div>
+<section class="card">
+<h2>1. Produto e link de afiliado</h2><p class="sub">Cole o link e informe os dados confirmados no anúncio. O navegador não consegue garantir a leitura automática da Shopee.</p>
+<label for="url">Link de afiliado</label><input id="url" type="url" placeholder="Cole aqui o link do produto da Shopee">
+<div class="row"><div><label for="name">Nome do produto</label><input id="name" placeholder="Ex.: Jogo de lençol casal"></div><div><label for="price">Preço anunciado</label><input id="price" placeholder="Ex.: R$ 89,90"></div></div>
+<label for="features">Características e benefícios reais</label><textarea id="features" placeholder="Material, medidas, quantidade de peças, diferenciais..."></textarea>
+<div class="row"><div><label for="style">Estilo do vídeo</label><select id="style"><option value="comercial">Propaganda profissional</option><option value="demonstracao">Demonstração do produto</option><option value="review">Apresentação informativa</option><option value="oferta">Oferta e chamada direta</option></select></div><div><label for="duration">Duração</label><select id="duration"><option value="15">15 segundos</option><option value="30" selected>30 segundos</option><option value="45">45 segundos</option></select></div></div>
+<label for="photos">Fotos do produto (até 8)</label><input id="photos" type="file" accept="image/*" multiple>
+<div class="btns"><button class="primary" id="makeScript">Criar roteiro e cenas</button><button class="secondary" id="copyLink">Copiar link</button><button class="secondary" id="clear">Limpar formulário</button></div><div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>2. Sua narração</h2><p class="sub">Grave sua voz diretamente, envie um áudio ou ouça a narração automática de leitura.</p>
+<div class="btns"><button class="mint" id="record">● Gravar minha voz</button><button class="secondary" id="stop" disabled>Parar gravação</button><button class="secondary" id="read">Ouvir leitura automática</button></div>
+<label for="audioFile">Ou enviar áudio gravado</label><input id="audioFile" type="file" accept="audio/*">
+<audio id="audioPlayer" controls class="hidden"></audio><p class="note">A gravação depende da permissão de microfone do navegador e funciona em endereço HTTPS.</p>
+</section>
+<section class="card">
+<h2>3. Biblioteca de projetos</h2><p class="sub">Salve os dados e recupere seus projetos neste navegador.</p>
+<div class="btns"><button class="primary" id="saveProject">Salvar projeto</button><button class="secondary" id="exportProject">Exportar dados JSON</button><button class="secondary" id="importProject">Importar JSON</button><input id="jsonFile" type="file" accept="application/json" class="hidden"></div>
+<div id="library" class="library"><div class="scene">Seus projetos salvos aparecerão aqui.</div></div>
+</section>
+</div>
+<div>
+<section class="card">
+<h2>4. Prévia e montagem do vídeo</h2><p class="sub">Vídeo vertical 9:16 para Reels, TikTok, Shorts e Shopee Video.</p>
+<div class="preview"><div class="previewhead"><span>PRÉVIA • 9:16</span><span id="sceneNumber">Cena 1</span></div>
+<div class="stage" id="stage"><div class="kicker">DESCUBRA</div><div><img id="productImage" class="hidden" alt="Imagem do produto"><h3 id="previewTitle">Seu produto em destaque</h3><div class="benefit" id="previewBenefit">Adicione os dados e crie seu roteiro.</div></div><div class="cta" id="previewCta">CLIQUE E CONFIRA</div></div></div>
+<div class="btns"><button class="mint" id="render">Montar vídeo WebM</button><a id="download" class="hidden" download="nexus-video.webm"><button class="primary">Baixar vídeo</button></a></div>
+<p class="note">A montagem usa as imagens, textos e áudio selecionados. A exportação nesta versão é WebM; MP4 pode exigir conversão adicional.</p>
+<label>Roteiro de narração (edite se quiser)</label><textarea id="script" placeholder="Seu roteiro aparecerá aqui..." style="min-height:145px"></textarea>
+<label>Cenas sugeridas</label><div id="scenes" class="scene-list"><div class="scene">1. Gancho para chamar atenção</div><div class="scene">2. Produto em destaque</div><div class="scene">3. Benefícios confirmados</div><div class="scene">4. Chamada para ação</div></div>
+</section>
+<section class="card">
+<h2>5. Central de publicação</h2><p class="sub">Atalhos para abrir as plataformas. A publicação final é feita por você dentro de cada aplicativo.</p>
+<label for="caption">Legenda sugerida</label><textarea id="caption" placeholder="A legenda será criada junto com o roteiro."></textarea>
+<div class="btns"><button class="secondary" id="copyCaption">Copiar legenda</button><a href="https://www.tiktok.com/upload" target="_blank" rel="noopener"><button class="secondary">TikTok</button></a><a href="https://www.instagram.com/" target="_blank" rel="noopener"><button class="secondary">Instagram</button></a><a href="https://www.facebook.com/" target="_blank" rel="noopener"><button class="secondary">Facebook</button></a><a href="https://seller-br.tiktok.com/" target="_blank" rel="noopener"><button class="secondary">Central Shopee</button></a></div>
+<p class="note">Os atalhos não publicam automaticamente. A automação depende de integrações oficiais e permissões das plataformas.</p>
+</section>
+</div>
 </main>
-<footer>O NEXUS VIDEO AI é uma ferramenta de apoio à criação. Confira preço, estoque, características e regras do programa de afiliados antes de publicar. Não invente avaliações, resultados ou promessas.</footer>
+<footer>NEXUS VIDEO AI • Ferramenta de apoio à criação. Confira preço, estoque, características, direitos de uso das imagens e regras do programa de afiliados antes de publicar. Não invente avaliações ou promessas.</footer>
 <script>
 const $=id=>document.getElementById(id);
-let currentScript="", uploadedImages=[], productImg=null;
-function setStatus(s){$("status").textContent=s}
-function safe(s){return (s||"").trim()}
-function buildScript(){
- const name=safe($("name").value)||"esse produto";
- const price=safe($("price").value);
- const features=safe($("features").value);
- const benefit=features?features.split(/[.!?\\n]/).filter(Boolean).slice(0,2).join(". "):"uma opção prática para conhecer e comparar";
- const priceLine=price?` E você encontra por ${price}.`:"";
- const styles={
- comercial:`Olha só essa opção: ${name}! ${benefit}.${priceLine} Confira os detalhes, veja se combina com o que você procura e aproveite para conhecer. Clique no link e confira!`,
- demonstracao:`Quer ver uma opção interessante? Este é ${name}. ${benefit}. Veja os detalhes e imagine como ele pode fazer parte da sua rotina. Acesse o link para conferir!`,
- apresentadora:`Oi! Hoje quero mostrar uma opção para você conhecer: ${name}. ${benefit}.${priceLine} Toque no link, confira as informações completas e veja se é a escolha certa para você!`,
- urgencia:`Está procurando ${name}? Vale a pena conferir! ${benefit}.${priceLine} Consulte a disponibilidade e as condições no link. Acesse e veja os detalhes!`,
- review:`Conheça ${name}. Entre os pontos informados estão: ${benefit}. Compare as características, confira as avaliações reais da loja e veja todos os detalhes no link!`
- };
- let script=styles[$("style").value];
- if($("duration").value==="15") script=script.split(" ").slice(0,42).join(" ");
- if($("duration").value==="45") script += " Salve este vídeo para consultar depois e compartilhe com quem também pode gostar dessa opção.";
- return {script,name,benefit};
-}
-function showScenes(data){
- const labels=["GANCHO","PRODUTO EM DESTAQUE","BENEFÍCIO PRINCIPAL","CHAMADA PARA AÇÃO"];
- const lines=[
- `0–3s: ${data.name} em destaque com uma frase que desperta curiosidade.`,
- `3–10s: mostrar fotos ou detalhes reais do produto.`,
- `10–22s: apresentar: ${data.benefit}.`,
- `Final: convidar a pessoa a clicar no link e conferir os detalhes.`
- ];
+let images=[],imageUrls=[],voiceBlob=null,voiceUrl=null,recorder=null,audioStream=null;
+const safe=v=>(v||"").trim();
+function status(t){$("status").textContent=t}
+function productData(){return {url:safe($("url").value),name:safe($("name").value)||"esse produto",price:safe($("price").value),features:safe($("features").value),style:$("style").value,duration:$("duration").value,script:safe($("script").value),caption:safe($("caption").value)}}
+function createScript(){
+ const d=productData(),parts=d.features.split(/[.!?\\n]/).map(x=>x.trim()).filter(Boolean),benefit=parts.slice(0,2).join(". ")||"Confira as características e os detalhes no anúncio";
+ const price=d.price?` O preço informado é ${d.price}, sujeito a alteração na loja.`:"";
+ let s;
+ if(d.style==="demonstracao")s=`Vamos conhecer ${d.name}. ${benefit}.${price} Veja as imagens, confira as medidas e todos os detalhes no anúncio.`;
+ else if(d.style==="review")s=`Hoje vou apresentar ${d.name}. ${benefit}. Compare as informações do anúncio e confira as avaliações dos compradores antes de decidir.`;
+ else if(d.style==="oferta")s=`Está procurando ${d.name}? Dê uma olhada nesta opção! ${benefit}.${price} Acesse o link e confira a disponibilidade e as condições atuais.`;
+ else s=`Olha só esta opção: ${d.name}! ${benefit}.${price} Confira os detalhes no anúncio e veja se combina com o que você procura. Toque no link para conhecer!`;
+ if(d.duration==="15")s=s.split(" ").slice(0,42).join(" ");
+ if(d.duration==="45")s+=` Salve esta indicação e compartilhe com alguém que possa se interessar.`;
+ $("script").value=s;
+ $("caption").value=`Conheça ${d.name}! ${benefit}. Confira preço e disponibilidade atualizados no anúncio.\\n\\n#achadinhos #ofertas #shopee #afiliados`;
+ $("previewTitle").textContent=d.name;$("previewBenefit").textContent=benefit;$("previewCta").textContent="CLIQUE E CONFIRA";
+ const labels=["GANCHO","PRODUTO EM DESTAQUE","CARACTERÍSTICAS","CHAMADA PARA AÇÃO"];
+ const lines=[`0–3s: chamar atenção para ${d.name}.`,`3–10s: mostrar fotos reais do produto.`,`10–${Math.max(12,Number(d.duration)-5)}s: apresentar ${benefit}.`,`Final: convidar a conferir o anúncio e o link.`];
  $("scenes").innerHTML=lines.map((x,i)=>`<div class="scene"><b>${i+1}. ${labels[i]}</b><br>${x}</div>`).join("");
+ status("Roteiro-base criado. Confira se todas as informações correspondem ao anúncio.");
 }
-$("generate").onclick=()=>{
- const data=buildScript();currentScript=data.script;
- $("script").textContent=currentScript;$("previewTitle").textContent=data.name;
- $("previewBenefit").textContent=data.benefit;$("previewCta").textContent="CLIQUE E CONFIRA";
- showScenes(data);setStatus("Roteiro criado. Revise as informações antes de gerar o vídeo.");
-};
-$("voice").onclick=()=>{
- if(!currentScript){$("generate").click()}
- if(!("speechSynthesis" in window)){setStatus("Narração não suportada neste navegador.");return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(currentScript);u.lang="pt-BR";u.rate=1.02;speechSynthesis.speak(u);
-};
-$("photo").onchange=e=>{
- uploadedImages.forEach(x=>URL.revokeObjectURL(x.url));uploadedImages=[];
- [...e.target.files].slice(0,8).forEach(f=>uploadedImages.push({url:URL.createObjectURL(f),file:f}));
- if(uploadedImages.length){productImg=uploadedImages[0].url;$("productImage").src=productImg;$("productImage").classList.remove("hidden")}
-};
-$("clear").onclick=()=>{
- ["url","name","price","features"].forEach(id=>$(id).value="");$("script").textContent="Seu roteiro aparecerá aqui após clicar em “Gerar roteiro e cenas”.";currentScript="";$("previewTitle").textContent="Seu produto em destaque";$("previewBenefit").textContent="Adicione os dados e gere seu roteiro.";setStatus("");
-};
-function wrap(ctx,text,x,y,maxWidth,lineHeight,maxLines=4){
- const words=text.split(" ");let line="",count=0;
- for(let n=0;n<words.length;n++){const test=line+words[n]+" ";if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+" ";y+=lineHeight;count++;if(count>=maxLines)return y;}else line=test}
- if(line)ctx.fillText(line,x,y);return y+lineHeight;
-}
+$("makeScript").onclick=createScript;
+$("copyLink").onclick=async()=>{const u=safe($("url").value);if(!u){status("Cole o link do produto primeiro.");return}try{await navigator.clipboard.writeText(u);status("Link copiado.")}catch(e){status("Não foi possível copiar automaticamente. Selecione e copie o link.")}};
+$("photos").onchange=e=>{imageUrls.forEach(URL.revokeObjectURL);imageUrls=[];images=[...e.target.files].slice(0,8);imageUrls=images.map(f=>URL.createObjectURL(f));if(imageUrls.length){$("productImage").src=imageUrls[0];$("productImage").classList.remove("hidden");status(`${imageUrls.length} imagem(ns) carregada(s).`)}};
+function setAudio(blob){voiceBlob=blob;if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=URL.createObjectURL(blob);$("audioPlayer").src=voiceUrl;$("audioPlayer").classList.remove("hidden")}
+$("record").onclick=async()=>{try{audioStream=await navigator.mediaDevices.getUserMedia({audio:true});let chunks=[];recorder=new MediaRecorder(audioStream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{setAudio(new Blob(chunks,{type:recorder.mimeType||"audio/webm"}));audioStream.getTracks().forEach(t=>t.stop());$("record").disabled=false;$("stop").disabled=true;status("Gravação concluída. Ouça o áudio antes de montar o vídeo.")};recorder.start();$("record").disabled=true;$("stop").disabled=false;status("Gravando sua voz...")}catch(e){status("Não foi possível acessar o microfone. Verifique a permissão do navegador e use HTTPS.")}};
+$("stop").onclick=()=>{if(recorder&&recorder.state!=="inactive")recorder.stop()};
+$("audioFile").onchange=e=>{const f=e.target.files[0];if(f){setAudio(f);status("Áudio carregado.")}};
+$("read").onclick=()=>{const s=safe($("script").value);if(!s){status("Crie ou escreva o roteiro primeiro.");return}if(!("speechSynthesis"in window)){status("Leitura automática não suportada neste navegador.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang="pt-BR";speechSynthesis.speak(u)};
+function snapshot(){return {...productData(),caption:$("caption").value,createdAt:new Date().toISOString()}}
+function projects(){try{return JSON.parse(localStorage.getItem("nexusVideoProjects")||"[]")}catch(e){return []}}
+function drawLibrary(){let p=projects();$("library").innerHTML=p.length?p.map((x,i)=>`<div class="project"><div><strong>${escapeHtml(x.name||"Projeto sem nome")}</strong><small>${escapeHtml(x.price||"Sem preço")} • ${new Date(x.createdAt).toLocaleDateString("pt-BR")}</small></div><button class="secondary small" data-load="${i}">Abrir</button></div>`).join(""):'<div class="scene">Nenhum projeto salvo ainda.</div>'}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("saveProject").onclick=()=>{let p=projects();p.unshift(snapshot());localStorage.setItem("nexusVideoProjects",JSON.stringify(p.slice(0,50)));drawLibrary();status("Projeto salvo neste navegador.")};
+$("library").onclick=e=>{let b=e.target.closest("[data-load]");if(!b)return;let p=projects()[Number(b.dataset.load)];if(!p)return;["url","name","price","features","style","duration","script","caption"].forEach(k=>{if($(k)&&p[k]!==undefined)$(k).value=p[k]});$("previewTitle").textContent=p.name||"Seu produto";$("previewBenefit").textContent=p.features||"Confira os detalhes";status("Projeto carregado.")};
+$("exportProject").onclick=()=>{let blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:"application/json"});downloadBlob(blob,"nexus-projeto.json")};
+$("importProject").onclick=()=>$("jsonFile").click();
+$("jsonFile").onchange=async e=>{try{let p=JSON.parse(await e.target.files[0].text());["url","name","price","features","style","duration","script","caption"].forEach(k=>{if($(k)&&p[k]!==undefined)$(k).value=p[k]});status("Dados importados.")}catch(err){status("Arquivo JSON inválido.")}};
+function downloadBlob(blob,name){let a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$("copyCaption").onclick=async()=>{try{await navigator.clipboard.writeText($("caption").value);status("Legenda copiada.")}catch(e){status("Selecione e copie a legenda manualmente.")}};
+$("clear").onclick=()=>{["url","name","price","features","script","caption"].forEach(k=>$(k).value="");$("previewTitle").textContent="Seu produto em destaque";$("previewBenefit").textContent="Adicione os dados e crie seu roteiro."; $("productImage").classList.add("hidden");status("Formulário limpo.")};
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines=4){let words=String(text||"").split(/\s+/),line="",n=0;for(let word of words){let test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;if(++n>=maxLines)return y}else line=test}if(line)ctx.fillText(line,x,y);return y+lineHeight}
+async function loadImage(url){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url})}
 $("render").onclick=async()=>{
- if(!currentScript)$("generate").click();
- const btn=$("render");btn.disabled=true;setStatus("Montando vídeo no navegador...");
+ let script=safe($("script").value);if(!script){createScript();script=safe($("script").value)}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){status("Seu navegador não oferece suporte à exportação de vídeo. Use Chrome ou Edge atualizados.");return}
+ const btn=$("render");btn.disabled=true;status("Preparando vídeo...");
  try{
-  const canvas=document.createElement("canvas");canvas.width=720;canvas.height=1280;const ctx=canvas.getContext("2d");
-  const stream=canvas.captureStream(24);let mime="video/webm;codecs=vp9";if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
-  const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});const chunks=[];
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  const data=buildScript();const scenes=[
-   {top:"UMA OPÇÃO PARA CONHECER",main:data.name,sub:"Descubra os detalhes"},
-   {top:"CONHEÇA O PRODUTO",main:data.name,sub:data.benefit},
-   {top:"VEJA SE COMBINA COM VOCÊ",main:"Praticidade no seu dia a dia",sub:data.benefit},
-   {top:"SAIBA MAIS",main:"Clique no link",sub:"Confira preço, disponibilidade e informações na loja"}
-  ];
-  let frame=0;const duration=Number($("duration").value)*1000;const sceneMs=duration/scenes.length;
-  recorder.start();
-  const draw=()=>{
-   const idx=Math.min(3,Math.floor(frame/Math.max(1,sceneMs*24/1000)));const s=scenes[idx];
-   const grad=ctx.createLinearGradient(0,0,720,1280);grad.addColorStop(0,"#51427f");grad.addColorStop(.55,"#1c2340");grad.addColorStop(1,"#0c1222");ctx.fillStyle=grad;ctx.fillRect(0,0,720,1280);
-   ctx.fillStyle="#cfc4ff";ctx.font="bold 24px Arial";ctx.textAlign="center";ctx.fillText("NEXUS VIDEO AI",360,90);
-   ctx.fillStyle="#ffffff";ctx.font="bold 24px Arial";ctx.fillText(s.top,360,190);
-   let y=330;
-   if(productImg){try{const im=new Image();im.src=productImg;if(im.complete){const scale=Math.min(440/im.width,390/im.height);ctx.drawImage(im,360-im.width*scale/2,230,im.width*scale,im.height*scale);y=690}}catch(e){}}
-   ctx.fillStyle="#fff";ctx.font="bold 52px Arial";y=wrap(ctx,s.main,360,y,600,62,3);
-   ctx.fillStyle="#dfe5ff";ctx.font="30px Arial";wrap(ctx,s.sub,360,y+20,570,42,4);
-   ctx.fillStyle="#b5f3df";ctx.beginPath();ctx.roundRect(125,1080,470,90,45);ctx.fill();ctx.fillStyle="#142b2a";ctx.font="bold 30px Arial";ctx.fillText("CLIQUE E CONFIRA",360,1136);
-   ctx.fillStyle="#c6cbe0";ctx.font="18px Arial";ctx.fillText("Confira os detalhes no link do produto",360,1225);
-   frame++;if(frame<duration/1000*24)requestAnimationFrame(draw);else recorder.stop();
-  };
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:"video/webm"});const u=URL.createObjectURL(blob);$("download").href=u;$("download").classList.remove("hidden");
-   btn.disabled=false;setStatus("Vídeo criado! Use “Baixar vídeo” para salvar. Formato WebM.");
-  };
-  draw();
- }catch(err){btn.disabled=false;setStatus("Não foi possível exportar neste navegador. Tente Chrome ou Edge.");}
+  let canvas=document.createElement("canvas");canvas.width=720;canvas.height=1280;let ctx=canvas.getContext("2d");
+  let stream=canvas.captureStream(24),audioContext=null,source=null,dest=null;
+  if(voiceBlob){try{audioContext=new AudioContext();dest=audioContext.createMediaStreamDestination();let el=$("audioPlayer");if(!el.src){setAudio(voiceBlob)}el.currentTime=0;source=audioContext.createMediaElementSource(el);source.connect(dest);source.connect(audioContext.destination);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));}catch(e){}}
+  let mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
+  let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3500000}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  let d=productData(),benefit=d.features||"Confira as informações completas no anúncio";
+  let scenes=[{top:"UMA OPÇÃO PARA CONHECER",main:d.name,sub:"Veja os detalhes"},{top:"CONHEÇA O PRODUTO",main:d.name,sub:benefit},{top:"INFORMAÇÕES DO ANÚNCIO",main:d.price||"Confira o preço",sub:benefit},{top:"SAIBA MAIS",main:"Clique no link",sub:"Confira disponibilidade e condições na loja"}];
+  let im=null;if(imageUrls[0])try{im=await loadImage(imageUrls[0])}catch(e){}
+  const duration=Number(d.duration),totalFrames=duration*24,sceneFrames=totalFrames/4;let frame=0;
+  await new Promise((resolve,reject)=>{
+   rec.onerror=()=>reject(new Error("Falha na gravação"));rec.onstop=resolve;rec.start();
+   const draw=()=>{
+    let idx=Math.min(3,Math.floor(frame/sceneFrames)),s=scenes[idx];
+    let g=ctx.createLinearGradient(0,0,720,1280);g.addColorStop(0,"#51427f");g.addColorStop(.55,"#1c2340");g.addColorStop(1,"#0c1222");ctx.fillStyle=g;ctx.fillRect(0,0,720,1280);
+    ctx.textAlign="center";ctx.fillStyle="#cfc4ff";ctx.font="bold 25px Arial";ctx.fillText("NEXUS VIDEO AI",360,90);
+    ctx.fillStyle="#fff";ctx.font="bold 24px Arial";ctx.fillText(s.top,360,175);
+    let y=270;if(im){let scale=Math.min(500/im.width,430/im.height);ctx.drawImage(im,360-im.width*scale/2,220,im.width*scale,im.height*scale);y=720}
+    ctx.fillStyle="#fff";ctx.font="bold 48px Arial";y=drawWrapped(ctx,s.main,360,y,610,58,3);
+    ctx.fillStyle="#dfe5ff";ctx.font="29px Arial";drawWrapped(ctx,s.sub,360,y+18,570,40,4);
+    ctx.fillStyle="#b5f3df";rounded(ctx,125,1080,470,88,44);ctx.fillStyle="#142b2a";ctx.font="bold 29px Arial";ctx.fillText("CLIQUE E CONFIRA",360,1135);
+    ctx.fillStyle="#c6cbe0";ctx.font="18px Arial";ctx.fillText("Confira os detalhes no link do produto",360,1225);
+    frame++;if(frame<totalFrames)requestAnimationFrame(draw);else rec.stop();
+   };draw();
+  });
+  let blob=new Blob(chunks,{type:"video/webm"});downloadBlob(blob,"nexus-video.webm");status("Vídeo WebM gerado e baixado. Confira o áudio e o resultado antes de publicar.");
+  stream.getTracks().forEach(t=>t.stop());if(audioContext)await audioContext.close();
+ }catch(e){status("Não foi possível montar o vídeo. Tente novamente no Chrome ou Edge.");}
+ finally{btn.disabled=false}
 };
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+drawLibrary();
 </script>
-</body></html>
+</body></html>'''
+path = Path("/mnt/data/NEXUS_VIDEO_AI_v2.html")
+path.write_text(html, encoding="utf-8")
+print(f"Arquivo criado: {path} | {len(html)} caracteres | {html.count(chr(10))+1} linhas")
