@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101322">
+<title>NEXUS VIDEO AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0d1020;--panel:#171b2e;--panel2:#202640;--text:#f4f5fb;--muted:#aab1c8;--line:#303751;--accent:#9b87ff;--accent2:#62dbc1;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#27204a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{max-width:1150px;margin:auto;padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#5bcbca);display:grid;place-items:center;font-weight:900;color:#111326;font-size:18px}
+h1{font-size:20px;margin:0;letter-spacing:.04em}header p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.pill{border:1px solid #3b4562;color:#cfc8ff;border-radius:99px;padding:6px 10px;font-size:11px}
+main{max-width:1150px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px}
+.card{background:linear-gradient(180deg,rgba(28,33,55,.98),rgba(21,25,42,.98));border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 36px #0002}
+h2{font-size:17px;margin:0 0 4px} .sub{color:var(--muted);font-size:12px;margin:0 0 17px}
+label{display:block;font-size:12px;color:#d5d9e9;margin:13px 0 6px;font-weight:650}
+input,textarea,select{width:100%;border:1px solid #3a4360;background:#101528;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+button,.filebtn{border:0;border-radius:10px;padding:11px 14px;font-weight:750;font:inherit;cursor:pointer}
+.primary{background:linear-gradient(120deg,var(--accent),#7bcce5);color:#111326}.secondary{background:#2a314d;color:#f5f5ff;border:1px solid #414b6b}.mint{background:var(--accent2);color:#0b2020}.small{font-size:12px;padding:8px 10px}
+.note{font-size:11px;color:var(--muted);margin-top:9px}
+.preview{background:#090c17;border:1px solid #343b55;border-radius:16px;overflow:hidden}
+.previewhead{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.stage{width:min(100%,330px);aspect-ratio:9/16;margin:0 auto 16px;background:linear-gradient(150deg,#443b74,#14192c 65%,#111626);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:22px;text-align:center;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#a18cff44,transparent 42%)}
+.stage>*{position:relative;z-index:1}.stage img{max-width:100%;max-height:46%;object-fit:contain;margin:auto;filter:drop-shadow(0 12px 16px #0008)}
+.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d5caff}.stage h3{font-size:25px;line-height:1.12;margin:10px 0}.stage .benefit{font-size:14px;color:#e3e6f7}.cta{background:#b5f3df;color:#102522;border-radius:99px;padding:10px 14px;font-weight:900;font-size:13px}
+.script{white-space:pre-wrap;background:#101528;border:1px solid #343d59;border-radius:12px;padding:13px;color:#e8eafa;font-size:13px;min-height:125px}
+.scene-list{display:grid;gap:8px;margin-top:10px}.scene{padding:10px;border:1px solid #353d58;background:#111629;border-radius:10px;font-size:12px}
+.status{font-size:12px;color:var(--accent2);min-height:18px;margin-top:8px}
+footer{max-width:1150px;margin:auto;padding:0 20px 30px;color:#858da8;font-size:11px}
+.hidden{display:none!important}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:10px 13px 30px}header{padding:17px 14px 10px}.row{grid-template-columns:1fr 1fr}.card{padding:15px}}
+@media(max-width:420px){.row{grid-template-columns:1fr}.pill{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">N</div><div><h1>NEXUS VIDEO AI</h1><p>Estúdio de vídeos para afiliados</p></div></div>
+ <span class="pill">MVP • GRATUITO</span>
+</header>
+<main>
+ <section class="card">
+  <h2>1. Dados do produto</h2><p class="sub">Cole o link e complete os dados. Se a loja bloquear a leitura automática, use o preenchimento manual.</p>
+  <label for="url">Link público do produto</label><input id="url" type="url" placeholder="https://loja.com/produto..." />
+  <div class="row">
+   <div><label for="name">Nome do produto</label><input id="name" placeholder="Ex.: Jogo de lençol casal" /></div>
+   <div><label for="price">Preço (opcional)</label><input id="price" placeholder="Ex.: R$ 89,90" /></div>
+  </div>
+  <label for="features">Características e benefícios</label><textarea id="features" placeholder="Descreva material, tamanho, diferenciais e para quem é indicado..."></textarea>
+  <div class="row">
+   <div><label for="style">Estilo do vídeo</label><select id="style"><option value="comercial">Propaganda profissional</option><option value="demonstracao">Produto em uso / demonstração</option><option value="apresentadora">Apresentadora virtual (roteiro para avatar)</option><option value="urgencia">Oferta e chamada direta</option><option value="review">Review / opinião demonstrativa</option></select></div>
+   <div><label for="duration">Duração</label><select id="duration"><option value="15">15 segundos</option><option value="30" selected>30 segundos</option><option value="45">45 segundos</option></select></div>
+  </div>
+  <label for="photo">Fotos do produto (opcional)</label><input id="photo" type="file" accept="image/*" multiple />
+  <p class="note">Use fotos próprias ou imagens que você tenha autorização para utilizar. O link é guardado no projeto, mas esta versão não extrai automaticamente conteúdo de todas as lojas.</p>
+  <div class="btns"><button class="primary" id="generate">Gerar roteiro e cenas</button><button class="secondary" id="clear">Limpar</button></div>
+  <div class="status" id="status" aria-live="polite"></div>
+ </section>
+ <section class="card">
+  <h2>2. Seu vídeo</h2><p class="sub">Prévia vertical e ferramentas para montar a primeira versão.</p>
+  <div class="preview">
+   <div class="previewhead"><span>PRÉVIA • 9:16</span><span id="frameCount">Cena 1</span></div>
+   <div class="stage" id="stage">
+    <div class="kicker">DESCUBRA</div>
+    <div><img id="productImage" class="hidden" alt="Foto do produto"><h3 id="previewTitle">Seu produto em destaque</h3><div class="benefit" id="previewBenefit">Adicione os dados e gere seu roteiro.</div></div>
+    <div class="cta" id="previewCta">VEJA A OFERTA</div>
+   </div>
+  </div>
+  <div class="btns">
+   <button class="secondary" id="voice">▶ Ouvir narração</button>
+   <button class="mint" id="render">Criar vídeo WebM</button>
+   <a id="download" class="hidden" download="nexus-video.webm"><button class="primary">Baixar vídeo</button></a>
+  </div>
+  <p class="note">A exportação desta versão usa recursos do navegador e gera arquivo WebM. MP4 e avatar realista ficam para uma próxima etapa.</p>
+  <label>Roteiro de narração</label><div class="script" id="script">Seu roteiro aparecerá aqui após clicar em “Gerar roteiro e cenas”.</div>
+  <label>Cenas sugeridas</label><div class="scene-list" id="scenes"><div class="scene">1. Gancho para chamar atenção</div><div class="scene">2. Apresentação do produto</div><div class="scene">3. Benefício e chamada para ação</div></div>
+ </section>
+</main>
+<footer>O NEXUS VIDEO AI é uma ferramenta de apoio à criação. Confira preço, estoque, características e regras do programa de afiliados antes de publicar. Não invente avaliações, resultados ou promessas.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let currentScript="", uploadedImages=[], productImg=null;
+function setStatus(s){$("status").textContent=s}
+function safe(s){return (s||"").trim()}
+function buildScript(){
+ const name=safe($("name").value)||"esse produto";
+ const price=safe($("price").value);
+ const features=safe($("features").value);
+ const benefit=features?features.split(/[.!?\\n]/).filter(Boolean).slice(0,2).join(". "):"uma opção prática para conhecer e comparar";
+ const priceLine=price?` E você encontra por ${price}.`:"";
+ const styles={
+ comercial:`Olha só essa opção: ${name}! ${benefit}.${priceLine} Confira os detalhes, veja se combina com o que você procura e aproveite para conhecer. Clique no link e confira!`,
+ demonstracao:`Quer ver uma opção interessante? Este é ${name}. ${benefit}. Veja os detalhes e imagine como ele pode fazer parte da sua rotina. Acesse o link para conferir!`,
+ apresentadora:`Oi! Hoje quero mostrar uma opção para você conhecer: ${name}. ${benefit}.${priceLine} Toque no link, confira as informações completas e veja se é a escolha certa para você!`,
+ urgencia:`Está procurando ${name}? Vale a pena conferir! ${benefit}.${priceLine} Consulte a disponibilidade e as condições no link. Acesse e veja os detalhes!`,
+ review:`Conheça ${name}. Entre os pontos informados estão: ${benefit}. Compare as características, confira as avaliações reais da loja e veja todos os detalhes no link!`
+ };
+ let script=styles[$("style").value];
+ if($("duration").value==="15") script=script.split(" ").slice(0,42).join(" ");
+ if($("duration").value==="45") script += " Salve este vídeo para consultar depois e compartilhe com quem também pode gostar dessa opção.";
+ return {script,name,benefit};
+}
+function showScenes(data){
+ const labels=["GANCHO","PRODUTO EM DESTAQUE","BENEFÍCIO PRINCIPAL","CHAMADA PARA AÇÃO"];
+ const lines=[
+ `0–3s: ${data.name} em destaque com uma frase que desperta curiosidade.`,
+ `3–10s: mostrar fotos ou detalhes reais do produto.`,
+ `10–22s: apresentar: ${data.benefit}.`,
+ `Final: convidar a pessoa a clicar no link e conferir os detalhes.`
+ ];
+ $("scenes").innerHTML=lines.map((x,i)=>`<div class="scene"><b>${i+1}. ${labels[i]}</b><br>${x}</div>`).join("");
+}
+$("generate").onclick=()=>{
+ const data=buildScript();currentScript=data.script;
+ $("script").textContent=currentScript;$("previewTitle").textContent=data.name;
+ $("previewBenefit").textContent=data.benefit;$("previewCta").textContent="CLIQUE E CONFIRA";
+ showScenes(data);setStatus("Roteiro criado. Revise as informações antes de gerar o vídeo.");
+};
+$("voice").onclick=()=>{
+ if(!currentScript){$("generate").click()}
+ if(!("speechSynthesis" in window)){setStatus("Narração não suportada neste navegador.");return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(currentScript);u.lang="pt-BR";u.rate=1.02;speechSynthesis.speak(u);
+};
+$("photo").onchange=e=>{
+ uploadedImages.forEach(x=>URL.revokeObjectURL(x.url));uploadedImages=[];
+ [...e.target.files].slice(0,8).forEach(f=>uploadedImages.push({url:URL.createObjectURL(f),file:f}));
+ if(uploadedImages.length){productImg=uploadedImages[0].url;$("productImage").src=productImg;$("productImage").classList.remove("hidden")}
+};
+$("clear").onclick=()=>{
+ ["url","name","price","features"].forEach(id=>$(id).value="");$("script").textContent="Seu roteiro aparecerá aqui após clicar em “Gerar roteiro e cenas”.";currentScript="";$("previewTitle").textContent="Seu produto em destaque";$("previewBenefit").textContent="Adicione os dados e gere seu roteiro.";setStatus("");
+};
+function wrap(ctx,text,x,y,maxWidth,lineHeight,maxLines=4){
+ const words=text.split(" ");let line="",count=0;
+ for(let n=0;n<words.length;n++){const test=line+words[n]+" ";if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+" ";y+=lineHeight;count++;if(count>=maxLines)return y;}else line=test}
+ if(line)ctx.fillText(line,x,y);return y+lineHeight;
+}
+$("render").onclick=async()=>{
+ if(!currentScript)$("generate").click();
+ const btn=$("render");btn.disabled=true;setStatus("Montando vídeo no navegador...");
+ try{
+  const canvas=document.createElement("canvas");canvas.width=720;canvas.height=1280;const ctx=canvas.getContext("2d");
+  const stream=canvas.captureStream(24);let mime="video/webm;codecs=vp9";if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
+  const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});const chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const data=buildScript();const scenes=[
+   {top:"UMA OPÇÃO PARA CONHECER",main:data.name,sub:"Descubra os detalhes"},
+   {top:"CONHEÇA O PRODUTO",main:data.name,sub:data.benefit},
+   {top:"VEJA SE COMBINA COM VOCÊ",main:"Praticidade no seu dia a dia",sub:data.benefit},
+   {top:"SAIBA MAIS",main:"Clique no link",sub:"Confira preço, disponibilidade e informações na loja"}
+  ];
+  let frame=0;const duration=Number($("duration").value)*1000;const sceneMs=duration/scenes.length;
+  recorder.start();
+  const draw=()=>{
+   const idx=Math.min(3,Math.floor(frame/Math.max(1,sceneMs*24/1000)));const s=scenes[idx];
+   const grad=ctx.createLinearGradient(0,0,720,1280);grad.addColorStop(0,"#51427f");grad.addColorStop(.55,"#1c2340");grad.addColorStop(1,"#0c1222");ctx.fillStyle=grad;ctx.fillRect(0,0,720,1280);
+   ctx.fillStyle="#cfc4ff";ctx.font="bold 24px Arial";ctx.textAlign="center";ctx.fillText("NEXUS VIDEO AI",360,90);
+   ctx.fillStyle="#ffffff";ctx.font="bold 24px Arial";ctx.fillText(s.top,360,190);
+   let y=330;
+   if(productImg){try{const im=new Image();im.src=productImg;if(im.complete){const scale=Math.min(440/im.width,390/im.height);ctx.drawImage(im,360-im.width*scale/2,230,im.width*scale,im.height*scale);y=690}}catch(e){}}
+   ctx.fillStyle="#fff";ctx.font="bold 52px Arial";y=wrap(ctx,s.main,360,y,600,62,3);
+   ctx.fillStyle="#dfe5ff";ctx.font="30px Arial";wrap(ctx,s.sub,360,y+20,570,42,4);
+   ctx.fillStyle="#b5f3df";ctx.beginPath();ctx.roundRect(125,1080,470,90,45);ctx.fill();ctx.fillStyle="#142b2a";ctx.font="bold 30px Arial";ctx.fillText("CLIQUE E CONFIRA",360,1136);
+   ctx.fillStyle="#c6cbe0";ctx.font="18px Arial";ctx.fillText("Confira os detalhes no link do produto",360,1225);
+   frame++;if(frame<duration/1000*24)requestAnimationFrame(draw);else recorder.stop();
+  };
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:"video/webm"});const u=URL.createObjectURL(blob);$("download").href=u;$("download").classList.remove("hidden");
+   btn.disabled=false;setStatus("Vídeo criado! Use “Baixar vídeo” para salvar. Formato WebM.");
+  };
+  draw();
+ }catch(err){btn.disabled=false;setStatus("Não foi possível exportar neste navegador. Tente Chrome ou Edge.");}
+};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
